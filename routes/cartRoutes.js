@@ -3,8 +3,8 @@ const router = express.Router();
 
 const cartController = require("../controllers/cartController");
 
-router.get("/:userId", cartController.getCartForUser);
+router.get("/", cartController.getCart);
 
-router.post("/:userId", cartController.addProductToCart);
+router.post("/", cartController.addToCart);
 
 module.exports = router;

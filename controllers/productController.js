@@ -1,11 +1,41 @@
-exports.getAllProducts = (req, res) => {
-  res.send("Fetching all products");
+const ApiError = require("../utils/ApiError");
+
+exports.getProduct = (req, res, next) => {
+
+  const product = null;
+
+  if (!product) {
+
+    return next(
+      new ApiError(404, "Product not found")
+    );
+
+  }
+
+  res.json(product);
 };
 
-exports.addProduct = (req, res) => {
-  res.send("Adding a new product");
-};
+exports.createProduct = (req, res, next) => {
 
-exports.getProductById = (req, res) => {
-  res.send(`Fetching product with ID: ${req.params.id}`);
+  const { name, price } = req.body;
+
+  if (!name || !price) {
+
+    return next(
+      new ApiError(400, "Product name and price required")
+    );
+
+  }
+
+  const product = {
+    id: 1,
+    name,
+    price
+  };
+
+  res.status(201).json({
+    success: true,
+    data: product
+  });
+
 };
